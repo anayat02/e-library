@@ -1,0 +1,619 @@
+:root {
+    --primary-blue: #163B91;
+    --secondary-blue: #2A4FA3;
+    --accent-red: #B22617;
+    --light-blue: #E8EEFF;
+    --dark-blue: #0F2A6B;
+    --text-dark: #1A1A2E;
+    --text-light: #4A5568;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* MENU BLOCK */
+.menu-item{
+    border: 0;
+    background: #fff;
+    padding: 18px 20px;
+    transition: all .2s ease;
+}
+.menu-item:hover{
+    background: rgba(22, 59, 145, 0.04);
+}
+.menu-item:active{
+    transform: scale(0.998);
+}
+.menu-divider{
+    height: 1px;
+    background: rgba(0,0,0,0.06);
+    margin: 0;
+}
+.menu-icon{
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+.menu-title{
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+}
+.menu-subtitle{
+    font-size: .9rem;
+    margin-top: 2px;
+}
+
+
+/* Переключатель языка */
+.language-switcher {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.lang-dropdown {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.lang-dropdown:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lang-dropdown-menu {
+    min-width: 120px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.lang-item {
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lang-item:hover {
+    background: #f8f9fa;
+}
+
+.lang-item.active {
+    background: var(--primary-blue);
+    color: white;
+}
+
+/* Навигационная панель */
+.navbar-university {
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+    padding: 1.2rem 0;
+    box-shadow: 0 4px 20px rgba(22, 59, 145, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar-university::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-red) 0%, #FF6B6B 100%);
+}
+
+.university-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.9) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+/* Заголовок библиотеки */
+.library-header {
+    background: white;
+    padding: 3rem 0 2rem;
+    position: relative;
+}
+
+.library-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    background: var(--accent-red);
+    border-radius: 2px;
+}
+
+.library-title {
+    font-size: 3rem;
+    font-weight: 500;
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.library-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Карточки залов */
+.hall-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: white;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(22, 59, 145, 0.08);
+    height: 100%;
+    backdrop-filter: blur(10px);
+}
+
+.hall-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+}
+
+.hall-card.electronic::before {
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+}
+
+.hall-card.reading::before {
+    background: linear-gradient(90deg, var(--accent-red) 0%, #D84315 100%);
+}
+
+.hall-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 60px rgba(22, 59, 145, 0.15);
+}
+
+.hall-card-body {
+    padding: 2.5rem;
+    text-align: center;
+}
+
+.hall-icon-wrapper {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    position: relative;
+}
+
+.hall-icon-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.electronic .hall-icon-wrapper::before {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    opacity: 0.1;
+}
+
+.reading .hall-icon-wrapper::before {
+    background: linear-gradient(135deg, var(--accent-red) 0%, #D84315 100%);
+    opacity: 0.1;
+}
+
+.hall-icon {
+    font-size: 2.8rem;
+    position: relative;
+    z-index: 1;
+}
+
+.electronic .hall-icon {
+    color: var(--primary-blue);
+}
+
+.reading .hall-icon {
+    color: var(--accent-red);
+}
+
+.hall-name {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--primary-blue);
+}
+
+.reading .hall-name {
+    color: var(--accent-red);
+}
+
+.hall-description {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+/* Кнопки */
+.btn-hall {
+    padding: 0.9rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-radius: 50px;
+    border: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+
+.btn-hall::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: 0.5s;
+}
+
+.btn-hall:hover::before {
+    left: 100%;
+}
+
+.btn-electronic {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    color: white;
+}
+
+.btn-electronic:hover {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-reading {
+    background: linear-gradient(135deg, var(--accent-red) 0%, #D84315 100%);
+    color: white;
+}
+
+.btn-reading:hover {
+    background: linear-gradient(135deg, #9A1B1B 0%, var(--accent-red) 100%);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Цитата */
+.university-quote {
+    background: linear-gradient(135deg, var(--light-blue) 0%, rgba(232, 238, 255, 0.7) 100%);
+    border-left: 4px solid var(--primary-blue);
+    padding: 2.5rem;
+    margin: 3rem 0;
+    border-radius: 12px;
+    position: relative;
+}
+
+.university-quote::before {
+    content: "''";
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    font-size: 4rem;
+    color: var(--primary-blue);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+}
+
+.quote-text {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+}
+
+.quote-author {
+    color: var(--primary-blue);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+/* Информационная панель */
+.info-panel {
+    background: white;
+    border-left: 4px solid var(--primary-blue);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(22, 59, 145, 0.1);
+}
+
+/* Футер */
+.university-footer {
+    background: linear-gradient(90deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+    color: rgba(255,255,255,0.85);
+    padding: 1.5rem 0;
+    margin-top: 5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.university-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-red) 0%, #FF6B6B 100%);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.footer-info {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    line-height: 1.6;
+}
+
+/* Модальные окна */
+.modal-header {
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+    color: white;
+    border: none;
+    padding: 1.5rem 1.75rem;
+}
+
+.modal-header.reading {
+    background: linear-gradient(90deg, var(--accent-red) 0%, #D84315 100%);
+}
+
+.modal-title {
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(22, 59, 145, 0.15);
+}
+
+/* Поля ввода */
+.iin-input {
+    font-size: 1.1rem;
+    text-align: center;
+    letter-spacing: 2px;
+    font-family: monospace;
+}
+
+.iin-input::placeholder {
+    letter-spacing: 1px;
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+
+    .language-switcher {
+        position: fixed;
+        top: 95px;
+        right: 10px;
+        z-index: 9999; /* Высокий z-index чтобы был поверх всего */
+        background: rgba(22, 59, 145, 0.9); /* Полупрозрачный фон */
+        border-radius: 25px;
+        padding: 2px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .lang-dropdown {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .navbar-university .col-lg-4 {
+        display: flex;
+        justify-content: center;
+    }
+
+    .library-title {
+        font-size: 2.2rem;
+    }
+
+    .hall-card-body {
+        padding: 2rem 1.5rem;
+    }
+
+    .hall-name {
+        font-size: 1.5rem;
+    }
+
+    .university-logo {
+        font-size: 1rem;
+    }
+
+    .university-quote {
+        padding: 2rem 1.5rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Утилитарные классы */
+.text-primary {
+    color: var(--primary-blue) !important;
+}
+
+.text-accent {
+    color: var(--accent-red) !important;
+}
+
+.bg-primary-gradient {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%) !important;
+}
+
+.bg-accent-gradient {
+    background: linear-gradient(135deg, var(--accent-red) 0%, #D84315 100%) !important;
+}
+
+.border-primary {
+    border-color: var(--primary-blue) !important;
+}
+
+.border-accent {
+    border-color: var(--accent-red) !important;
+}
+
+/* Уведомления */
+.alert {
+    border: none;
+    border-radius: 12px;
+}
+
+.alert-success {
+    box-shadow: 0 10px 30px rgba(25, 135, 84, 0.2);
+}
+
+.alert-warning {
+    box-shadow: 0 10px 30px rgba(255, 193, 7, 0.2);
+}
+
+.alert-danger {
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.2);
+}
+
+.alert-info {
+    box-shadow: 0 10px 30px rgba(13, 110, 253, 0.2);
+}
+
+/* Вспомогательные стили для модальных окон */
+.login-form {
+    padding: 1rem;
+}
+
+.form-control-lg {
+    font-size: 1.1rem;
+    padding: 0.75rem 1rem;
+}
+
+.form-text {
+    font-size: 0.875rem;
+    color: var(--text-light);
+}
+
+/* Стили для карточек выбора в модальных окнах */
+.reading-choice-card {
+    transition: all 0.3s ease;
+    border-width: 2px !important;
+}
+
+.reading-choice-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Стили для информационных блоков */
+.book-student-info {
+    background: rgba(22, 59, 145, 0.05);
+    border-left: 4px solid var(--primary-blue);
+}
+
+/* Стили для кнопок в формах */
+.btn-outline-secondary {
+    border-color: #dee2e6;
+    color: #6c757d;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+    color: #6c757d;
+}
+
+/* Специфичные стили для контейнеров */
+.main-container {
+    min-height: calc(100vh - 500px);
+    padding: 2rem 0;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+/* Стили для даты в навигации */
+.date-badge {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+}

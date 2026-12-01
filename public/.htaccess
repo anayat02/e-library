@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Если запрошен только домен без пути
+    RewriteCond %{HTTP_HOST} ^e-library\.metu\.kz$ [NC]
+    RewriteCond %{REQUEST_URI} ^/$
+    RewriteRule ^$ /login [L,R=301]
+
+    # Laravel стандартные правила
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
